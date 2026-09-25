@@ -1,60 +1,6 @@
-```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'background': '#ffffff',
-    'primaryColor': '#f8fafc',
-    'primaryTextColor': '#1e293b',
-    'primaryBorderColor': '#64748b',
-    'lineColor': '#475569',
-    'secondaryColor': '#e2e8f0',
-    'tertiaryColor': '#f1f5f9',
-    'mainBkg': '#ffffff',
-    'nodeBorder': '#64748b',
-    'clusterBkg': '#f8fafc',
-    'clusterBorder': '#94a3b8',
-    'titleColor': '#0f172a',
-    'edgeLabelBackground': '#ffffff'
-  }
-}}%%
-flowchart TB
-    ADMIN["Admin machine<br/>(Windows + WSL/Git Bash)<br/>Ansible + Kubespray + kubectl"]:::admin
-    subgraph AWS["AWS account — IAM user 'kubetravianz' (never root)"]
-        subgraph VPC["VPC 10.0.0.0/16 — dedicated, not default"]
-            IGW["Internet Gateway"]
-            RT["Route table<br/>0.0.0.0/0 → IGW"]
-            subgraph AZA["AZ eu-west-1a — public subnet 10.0.1.0/24"]
-                CP["EC2 cp-1<br/>t4g.medium · 2 vCPU / 4 GB (ARM64)<br/>control plane (kube-apiserver, etcd)<br/>SG: sg-controlplane"]
-            end
-            subgraph AZB["AZ eu-west-1b — public subnet 10.0.2.0/24"]
-                W1["EC2 worker-1<br/>t4g.medium · 2 vCPU / 4 GB (on-demand)<br/>EIP-1 · ingress hostPort + game pods<br/>MariaDB primary · SG: sg-worker"]
-            end
-            subgraph AZC["AZ eu-west-1c — public subnet 10.0.3.0/24"]
-                W2["EC2 worker-2<br/>t4g.medium · 2 vCPU / 4 GB (on-demand)<br/>EIP-2 · ingress hostPort + game pods<br/>MariaDB replica · SG: sg-worker"]
-            end
-        end
-        EFS["EFS — shared RWX volume<br/>GameEngine/Prevention locks + backups staging"]
-        S3["S3 bucket — nightly mysqldump exports (lifecycle → Glacier)"]
-        EBS["EBS gp3 volumes<br/>etcd (cp) + MariaDB PVC (worker)<br/>nightly snapshots via DLM"]
-    end
-    PLAYER["Players (browser)"]:::ext
-    LE["Let's Encrypt ACME<br/>HTTP-01 validation"]:::ext
-    PLAYER -->|"HTTPS :443<br/><worker-public-ip>.sslip.io"| W1
-    PLAYER -->|"HTTPS :443"| W2
-    LE -->|"HTTP :80 challenge"| W1
-    ADMIN -->|"SSH :22 (admin IP only)<br/>ansible-playbook"| CP
-    ADMIN -->|"kubectl :6443"| CP
-    CP ---|"kubelet 10250, calico"| W1
-    CP ---|"kubelet 10250, calico"| W2
-    W1 --- EFS
-    W2 --- EFS
-    W1 --- EBS
-    CP --- EBS
-    W1 -->|"mysqldump nightly"| S3
-    classDef admin fill:#fde68a,stroke:#92400e,color:#1e293b
-    classDef ext fill:#e0e7ff,stroke:#3730a3,color:#1e293b
-```
-**_Diagram will be replaced as it is WIP and UGLY._**
+
+<img width="1920" alt="TravianZ - AWS Infrastructure" src="https://github.com/user-attachments/assets/21db98d1-7aeb-409a-98d4-eaf235362013" />
+
 
 ## Security groups (default-deny, explicit allows)
 
