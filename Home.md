@@ -17,6 +17,7 @@ them; the raw blocks can be pasted into any Mermaid renderer for high-res export
 | 05 | [GitOps, secrets & install automation](GitOps,-secrets-&-install-automation) | ArgoCD, Sealed Secrets, config.php templating, DB init Job |
 | 06 | [Auth / SSO](Authentication-&-SSO) | dex + Keycloak, what gets protected |
 | 07 | [Observability, backup & budget](Observability,-backups-&-budget) | Datadog, Headlamp, backup CronJob, 24/7 cost math |
+| 08 | [Roadmap](Roadmap) | Steps to take to complete everything |
 
 ## Decisions at a glance (proposed)
 
