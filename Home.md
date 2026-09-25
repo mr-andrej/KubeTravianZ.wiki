@@ -11,12 +11,12 @@ them; the raw blocks can be pasted into any Mermaid renderer for high-res export
 | # | Doc | Scope |
 |---|-----|-------|
 | 01 | [Requirements mapping](Requirements-Mapping) | Teacher's checklist → component |
-| 02 | [AWS infrastructure](02-aws-infrastructure.md) | VPC, subnets, EC2, SGs, IAM, Kubespray |
-| 03 | [Kubernetes platform](03-kubernetes-platform.md) | ingress (hostPort), cert-manager, sslip.io, namespaces |
-| 04 | [TravianZ workloads](04-application-workloads.md) | web, cron, MariaDB, sessions, shared lock dir, probes |
-| 05 | [GitOps, secrets & install automation](05-gitops-secrets-install.md) | ArgoCD, Sealed Secrets, config.php templating, DB init Job |
-| 06 | [Auth / SSO](06-auth-sso.md) | dex + Keycloak, what gets protected |
-| 07 | [Observability, backup & budget](07-ops-backup-budget.md) | Datadog, Headlamp, backup CronJob, 24/7 cost math |
+| 02 | [AWS infrastructure](AWS-infrastructure) | VPC, subnets, EC2, SGs, IAM, Kubespray |
+| 03 | [Kubernetes platform](Kubernetes-platform) | ingress (hostPort), cert-manager, sslip.io, namespaces |
+| 04 | [TravianZ workloads](Application-workloads) | web, cron, MariaDB, sessions, shared lock dir, probes |
+| 05 | [GitOps, secrets & install automation](GitOps,-secrets-&-install-automation) | ArgoCD, Sealed Secrets, config.php templating, DB init Job |
+| 06 | [Auth / SSO](Authentication-&-SSO) | dex + Keycloak, what gets protected |
+| 07 | [Observability, backup & budget](Observability,-backups-&-budget) | Datadog, Headlamp, backup CronJob, 24/7 cost math |
 
 ## Decisions at a glance (proposed)
 
