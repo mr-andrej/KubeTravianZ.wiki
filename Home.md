@@ -10,7 +10,7 @@ them; the raw blocks can be pasted into any Mermaid renderer for high-res export
 
 | # | Doc | Scope |
 |---|-----|-------|
-| 01 | [Requirements mapping](01-requirements.md) | Teacher's checklist → component |
+| 01 | [Requirements mapping](Requirements-Mapping) | Teacher's checklist → component |
 | 02 | [AWS infrastructure](02-aws-infrastructure.md) | VPC, subnets, EC2, SGs, IAM, Kubespray |
 | 03 | [Kubernetes platform](03-kubernetes-platform.md) | ingress (hostPort), cert-manager, sslip.io, namespaces |
 | 04 | [TravianZ workloads](04-application-workloads.md) | web, cron, MariaDB, sessions, shared lock dir, probes |
