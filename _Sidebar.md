@@ -15,6 +15,7 @@
 | [GitOps, secrets & install automation](GitOps,-secrets-&-install-automation) | ArgoCD, Sealed Secrets, config.php templating, DB init Job |
 | [Auth / SSO](Authentication-&-SSO) | dex + Keycloak, what gets protected |
 | [Observability, backup & budget](Observability,-backups-&-budget) | Datadog, Headlamp, backup CronJob, cost math |
+| [Roadmap](Roadmap) | Steps to take to complete everything |
 
 ---
 
