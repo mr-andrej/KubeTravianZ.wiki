@@ -6,15 +6,15 @@
 
 ### Architecture
 
-| # | Doc | Scope |
-|---|-----|-------|
-| 01 | [Requirements mapping](Requirements-Mapping) | Teacher's checklist → component |
-| 02 | [AWS infrastructure](AWS-infrastructure) | VPC, subnets, EC2, SGs, IAM, Kubespray |
-| 03 | [Kubernetes platform](Kubernetes-platform) | ingress (hostPort), cert-manager, sslip.io, namespaces |
-| 04 | [TravianZ workloads](Application-workloads) | web, cron, MariaDB, sessions, shared lock dir, probes |
-| 05 | [GitOps, secrets & install automation](GitOps,-secrets-&-install-automation) | ArgoCD, Sealed Secrets, config.php templating, DB init Job |
-| 06 | [Auth / SSO](Authentication-&-SSO) | dex + Keycloak, what gets protected |
-| 07 | [Observability, backup & budget](Observability,-backups-&-budget) | Datadog, Headlamp, backup CronJob, cost math |
+| Doc | Scope |
+|-----|-------|
+| [Requirements mapping](Requirements-Mapping) | Teacher's checklist → component |
+| [AWS infrastructure](AWS-infrastructure) | VPC, subnets, EC2, SGs, IAM, Kubespray |
+| [Kubernetes platform](Kubernetes-platform) | ingress (hostPort), cert-manager, sslip.io, namespaces |
+| [TravianZ workloads](Application-workloads) | web, cron, MariaDB, sessions, shared lock dir, probes |
+| [GitOps, secrets & install automation](GitOps,-secrets-&-install-automation) | ArgoCD, Sealed Secrets, config.php templating, DB init Job |
+| [Auth / SSO](Authentication-&-SSO) | dex + Keycloak, what gets protected |
+| [Observability, backup & budget](Observability,-backups-&-budget) | Datadog, Headlamp, backup CronJob, cost math |
 
 ---
 
